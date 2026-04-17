@@ -223,10 +223,22 @@ function renderSchedule() {
 // Generar PDF de la rutina
 function generateAndPrintPDF() {
     const nombreCliente = document.getElementById('in-nombre').value || 'Rutina_Bunker_Xtreme';
-    const fichaElement = document.getElementById('ficha');
     
-    // Agregar clase para forzar estilos desktop
-    fichaElement.classList.add('ficha-pdf');
+    // Crear elemento temporal con solo la rutina
+    const tempContainer = document.createElement('div');
+    tempContainer.style.padding = '20px';
+    
+    // Copiar calentamiento si existe
+    const calentamientoContainer = document.getElementById('calentamiento-container');
+    if (calentamientoContainer.innerHTML.trim() !== '') {
+        const calentamientoClone = calentamientoContainer.cloneNode(true);
+        tempContainer.appendChild(calentamientoClone);
+    }
+    
+    // Copiar schedule/rutina
+    const scheduleContainer = document.getElementById('schedule-container');
+    const scheduleClone = scheduleContainer.cloneNode(true);
+    tempContainer.appendChild(scheduleClone);
     
     const opt = {
         margin: [10, 10, 10, 10],
@@ -248,10 +260,6 @@ function generateAndPrintPDF() {
     
     html2pdf()
         .set(opt)
-        .from(fichaElement)
-        .save()
-        .then(() => {
-            // Remover clase después de generar PDF
-            fichaElement.classList.remove('ficha-pdf');
-        });
+        .from(tempContainer)
+        .save();
 }
