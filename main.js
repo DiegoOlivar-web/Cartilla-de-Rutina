@@ -225,14 +225,19 @@ function generateAndPrintPDF() {
     const nombreCliente = document.getElementById('in-nombre').value || 'Rutina_Bunker_Xtreme';
     const fichaElement = document.getElementById('ficha');
     
+    // Agregar clase para forzar estilos desktop
+    fichaElement.classList.add('ficha-pdf');
+    
     const opt = {
-        margin: 10,
+        margin: [10, 10, 10, 10],
         filename: `${nombreCliente}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { 
-            scale: 0.92,
+            scale: 1,
             allowTaint: true,
-            useCORS: true
+            useCORS: true,
+            windowHeight: 1200,
+            windowWidth: 794
         },
         jsPdf: { 
             unit: 'mm', 
@@ -241,5 +246,12 @@ function generateAndPrintPDF() {
         }
     };
     
-    html2pdf().set(opt).from(fichaElement).save();
+    html2pdf()
+        .set(opt)
+        .from(fichaElement)
+        .save()
+        .then(() => {
+            // Remover clase después de generar PDF
+            fichaElement.classList.remove('ficha-pdf');
+        });
 }
