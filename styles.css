@@ -1,0 +1,391 @@
+:root {
+                --bunker-green: #8cc63f;
+                --bunker-dark: #202020;
+                --bunker-gray: #a5a5a5;
+                --bg-light: #f4f4f4;
+                --border-color: #333;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: 'Arial', sans-serif;
+            }
+
+            body {
+                background-color: var(--bg-light);
+                color: var(--bunker-dark);
+                display: flex;
+                min-height: 100vh;
+            }
+
+            /* --- LAYOUT PRINCIPAL --- */
+            .container {
+                display: flex;
+                width: 100%;
+                flex-direction: row;
+            }
+
+            /* --- PANEL DE CONTROL (Izquierda) --- */
+            .sidebar {
+                width: 350px;
+                background-color: #fff;
+                padding: 20px;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                overflow-y: auto;
+                height: 100vh;
+                position: sticky;
+                top: 0;
+            }
+
+            .sidebar h2 {
+                color: var(--bunker-dark);
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+                border-bottom: 2px solid var(--bunker-green);
+                padding-bottom: 5px;
+                text-transform: uppercase;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+
+            .form-group label {
+                display: block;
+                font-size: 0.85rem;
+                font-weight: bold;
+                margin-bottom: 4px;
+                color: #555;
+            }
+
+            .form-group input, .form-group select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 0.9rem;
+                transition: border-color 0.2s;
+            }
+
+            .form-group input:focus, .form-group select:focus {
+                outline: none;
+                border-color: var(--bunker-green);
+            }
+
+            /* Contenedor para inputs numéricos pequeños */
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .btn {
+                background-color: var(--bunker-green);
+                color: white;
+                border: none;
+                padding: 12px;
+                width: 100%;
+                font-weight: bold;
+                text-transform: uppercase;
+                cursor: pointer;
+                border-radius: 4px;
+                transition: background 0.3s, transform 0.1s;
+                margin-top: 10px;
+                font-size: 0.9rem;
+            }
+
+            .btn:hover { background-color: #7ab332; }
+            .btn:active { transform: scale(0.98); }
+            
+            .btn-print {
+                background-color: var(--bunker-dark);
+                margin-top: 20px;
+            }
+            .btn-print:hover { background-color: #000; }
+
+            /* --- ÁREA DE LA RUTINA (Derecha) --- */
+            .main-content {
+                flex: 1;
+                padding: 30px;
+                overflow-y: auto;
+            }
+
+            .ficha-container {
+                background: #fff;
+                padding: 20px;
+                box-shadow: 0 0 15px rgba(0,0,0,0.1);
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            /* Cabecera de la ficha */
+            .ficha-header {
+                display: grid;
+                grid-template-columns: 30% 1fr;
+                border: 2px solid var(--border-color);
+                margin-bottom: 20px;
+            }
+
+            .logo-area {
+                padding: 20px;
+                text-align: center;
+                border-right: 2px solid var(--border-color);
+                display: grid;
+                place-items: center;
+            }
+
+            .logo-area h1 {
+                font-size: 2rem;
+                font-weight: 900;
+                color: var(--bunker-dark);
+                letter-spacing: -1px;
+                margin: 0;
+            }
+
+            .logo-area h1 span {
+                color: var(--bunker-green);
+            }
+
+            .client-data-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .data-item {
+                padding: 8px 10px;
+                border-bottom: 1px solid var(--border-color);
+                border-right: 1px solid var(--border-color);
+                font-size: 0.85rem;
+                display: flex;
+                gap: 5px;
+            }
+            
+            .data-item.full-width { grid-column: span 2; }
+            .data-item strong { text-transform: uppercase; }
+            .data-value { font-weight: bold; color: #333; }
+
+            /* Tablas de Rutinas por Día */
+            .day-section {
+                margin-bottom: 25px;
+            }
+
+            .day-title {
+                font-size: 1.2rem;
+                text-transform: uppercase;
+                color: var(--bunker-dark);
+                margin-bottom: 10px;
+                border-bottom: 2px solid var(--bunker-dark);
+            }
+
+            .routine-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 15px;
+                font-size: 0.85rem;
+            }
+
+            .routine-table th, .routine-table td {
+                border: 1px solid var(--border-color);
+                padding: 6px;
+            }
+
+            .routine-table .muscle-header {
+                background-color: var(--bunker-green);
+                text-align: center;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            .routine-table .col-header {
+                background-color: var(--bunker-gray);
+                font-weight: bold;
+                text-align: center;
+            }
+
+            .routine-table td:first-child { font-weight: bold; text-transform: uppercase; }
+            .routine-table td:not(:first-child) { text-align: center; width: 60px; }
+
+            /* Botón eliminar (solo visible en pantalla, no al imprimir) */
+            .delete-btn {
+                color: red;
+                cursor: pointer;
+                border: none;
+                background: none;
+                font-weight: bold;
+            }
+
+            /* --- RESPONSIVIDAD --- */
+            @media (max-width: 1024px) {
+                .sidebar { width: 280px; }
+                .main-content { padding: 20px; }
+            }
+
+            @media (max-width: 768px) {
+                body { flex-direction: column; }
+                .container { flex-direction: column; }
+                .sidebar { 
+                    width: 100%; 
+                    height: auto; 
+                    position: relative; 
+                    border-bottom: 2px solid #ccc;
+                    padding: 15px;
+                    max-height: 50vh;
+                    overflow-y: auto;
+                }
+                .main-content { 
+                    flex: 1; 
+                    padding: 15px; 
+                }
+                .ficha-container { 
+                    padding: 15px;
+                    max-width: 100%;
+                }
+                .ficha-header { 
+                    grid-template-columns: 1fr;
+                }
+                .logo-area { 
+                    border-right: none;
+                    border-bottom: 2px solid var(--border-color);
+                    padding: 15px;
+                }
+                .logo-area h1 {
+                    font-size: 1.5rem;
+                }
+                .client-data-grid { 
+                    grid-template-columns: 1fr;
+                }
+                .data-item { 
+                    border-right: none;
+                    font-size: 0.8rem;
+                    padding: 6px 8px;
+                }
+                .data-item.full-width {
+                    grid-column: 1;
+                }
+                .sidebar h2 {
+                    font-size: 1rem;
+                    margin-bottom: 10px;
+                    padding-bottom: 3px;
+                }
+                .day-title {
+                    font-size: 1rem;
+                }
+                .routine-table {
+                    font-size: 0.75rem;
+                    margin-bottom: 10px;
+                }
+                .routine-table th, .routine-table td {
+                    padding: 4px;
+                }
+                .routine-table td:not(:first-child) { 
+                    width: 45px; 
+                }
+            }
+
+            @media (max-width: 480px) {
+                .sidebar {
+                    padding: 12px;
+                    max-height: 40vh;
+                }
+                .main-content {
+                    padding: 10px;
+                }
+                .ficha-container {
+                    padding: 10px;
+                }
+                .logo-area {
+                    padding: 10px;
+                }
+                .logo-area h1 {
+                    font-size: 1.2rem;
+                    line-height: 1.2;
+                }
+                .form-group {
+                    margin-bottom: 10px;
+                }
+                .form-group label {
+                    font-size: 0.8rem;
+                    margin-bottom: 3px;
+                }
+                .form-group input, .form-group select {
+                    padding: 8px;
+                    font-size: 16px;
+                }
+                .btn {
+                    padding: 10px;
+                    font-size: 0.85rem;
+                    margin-top: 8px;
+                }
+                .data-item {
+                    font-size: 0.75rem;
+                    padding: 4px 6px;
+                    flex-wrap: wrap;
+                }
+                .data-value {
+                    font-size: 0.75rem;
+                }
+                .routine-table {
+                    font-size: 0.7rem;
+                }
+                .routine-table th, .routine-table td {
+                    padding: 3px;
+                }
+                .day-title {
+                    font-size: 0.9rem;
+                    margin-bottom: 8px;
+                }
+                .day-section {
+                    margin-bottom: 15px;
+                }
+                .delete-btn {
+                    font-size: 0.8rem;
+                }
+            }
+
+            /* Scroll horizontal para tablas en móviles */
+            @media (max-width: 768px) {
+                .routine-table {
+                    display: block;
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                }
+            }
+
+            /* --- ESTILOS DE IMPRESIÓN --- */
+            @media print {
+                .sidebar { display: none; }
+                .main-content { 
+                    padding: 0; 
+                    background: #fff; 
+                    flex: unset;
+                }
+                .ficha-container { 
+                    box-shadow: none; 
+                    max-width: 100%; 
+                    width: 100%; 
+                    padding: 0;
+                    margin: 0;
+                }
+                .delete-btn { display: none; }
+                body { 
+                    flex-direction: column; 
+                    background: #fff;
+                    min-height: auto;
+                }
+                .container {
+                    flex-direction: column;
+                }
+                .ficha-header {
+                    margin-bottom: 15px;
+                }
+                .day-section {
+                    page-break-inside: avoid;
+                    margin-bottom: 15px;
+                }
+                .routine-table {
+                    page-break-inside: avoid;
+                }
+            }
